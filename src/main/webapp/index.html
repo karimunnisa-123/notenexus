@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>📚 NoteNexus – Study Smarter Together</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 40px;
+      background: #f5f7fb;
+      color: #222;
+    }
+    h1 {
+      color: #2c3e50;
+    }
+    select, button {
+      padding: 8px;
+      margin: 5px;
+      font-size: 15px;
+    }
+    .subject {
+      background: #fff;
+      border-radius: 10px;
+      padding: 15px;
+      margin: 10px 0;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    }
+    a {
+      text-decoration: none;
+      color: #007bff;
+      font-weight: bold;
+    }
+    a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>📚 NoteNexus – Study Smarter Together</h1>
+
+  <label><b>Select Year:</b></label>
+  <select id="year">
+    <option value="1">1st Year</option>
+    <option value="2">2nd Year</option>
+    <option value="3">3rd Year</option>
+  </select>
+
+  <label><b>Select Semester:</b></label>
+  <select id="sem">
+    <option value="1">1st Semester</option>
+    <option value="2">2nd Semester</option>
+  </select>
+
+  <button onclick="showSubjects()">Show Subjects</button>
+
+  <div id="output"></div>
+
+  <script>
+    const data = {
+      "1-1": [
+        { name: "C Programming", pdf: "https://www.tutorialspoint.com/cprogramming/cprogramming_tutorial.pdf" },
+        { name: "Engineering Mathematics-I", pdf: "https://ncert.nic.in/textbook/pdf/lemh1dd.zip" },
+        { name: "Basic Electrical Engineering", pdf: "https://www.vssut.ac.in/lecture_notes/lecture1428533892.pdf" }
+      ],
+      "1-2": [
+        { name: "Data Structures in C", pdf: "https://www.javatpoint.com/Data-Structure-Tutorial.pdf" },
+        { name: "Mathematics-II", pdf: "https://ncert.nic.in/textbook/pdf/lemh2dd.zip" },
+        { name: "Digital Logic Design", pdf: "https://www.tutorialspoint.com/digital_electronics/digital_electronics_tutorial.pdf" }
+      ],
+      "2-1": [
+        { name: "Database Management Systems", pdf: "https://www.tutorialspoint.com/dbms/dbms_tutorial.pdf" },
+        { name: "Operating Systems", pdf: "https://www.tutorialspoint.com/operating_system/operating_system_tutorial.pdf" },
+        { name: "Computer Organization", pdf: "https://www.tutorialspoint.com/computer_organization/computer_organization_tutorial.pdf" }
+      ],
+      "2-2": [
+        { name: "Object-Oriented Programming (Java)", pdf: "https://www.tutorialspoint.com/java/java_tutorial.pdf" },
+        { name: "Software Engineering", pdf: "https://www.tutorialspoint.com/software_engineering/software_engineering_tutorial.pdf" },
+        { name: "Discrete Mathematics", pdf: "https://ncert.nic.in/textbook/pdf/lemh3dd.zip" }
+      ],
+      "3-1": [
+        { name: "Artificial Intelligence", pdf: "https://www.tutorialspoint.com/artificial_intelligence/artificial_intelligence_tutorial.pdf" },
+        { name: "Machine Learning", pdf: "https://www.cs.cmu.edu/~ninamf/courses/601sp15/ML.pdf" },
+        { name: "Computer Networks", pdf: "https://www.tutorialspoint.com/computer_network/computer_network_tutorial.pdf" }
+      ],
+      "3-2": [
+        { name: "Data Science", pdf: "https://www.tutorialspoint.com/data_science_with_python/data_science_with_python_tutorial.pdf" },
+        { name: "Deep Learning", pdf: "https://www.tutorialspoint.com/deep_learning/deep_learning_tutorial.pdf" },
+        { name: "Web Technologies", pdf: "https://www.tutorialspoint.com/html/html_tutorial.pdf" }
+      ]
+    };
+
+    function showSubjects() {
+      const year = document.getElementById("year").value;
+      const sem = document.getElementById("sem").value;
+      const key = `${year}-${sem}`;
+      const subjects = data[key];
+      const output = document.getElementById("output");
+
+      output.innerHTML = "";
+
+      if (!subjects) {
+        output.innerHTML = "<p>No subjects found for this year/semester.</p>";
+        return;
+      }
+
+      subjects.forEach(sub => {
+        const div = document.createElement("div");
+        div.className = "subject";
+        div.innerHTML = `
+          <h3>${sub.name}</h3>
+          <a href="${sub.pdf}" target="_blank">📘 Open Notes (PDF)</a>
+        `;
+        output.appendChild(div);
+      });
+    }
+  </script>
+
+</body>
+</html>
